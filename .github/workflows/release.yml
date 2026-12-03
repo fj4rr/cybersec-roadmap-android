@@ -30,16 +30,16 @@ jobs:
       - name: Build APK
         run: ./gradlew assembleDebug
       - name: Rename APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk "BedahMalware-${TAG}.apk"
+        run: cp app/build/outputs/apk/debug/app-debug.apk "MalQuest-${TAG}.apk"
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "BedahMalware-${TAG}.apk" --clobber
+            gh release upload "$TAG" "MalQuest-${TAG}.apk" --clobber
           else
-            gh release create "$TAG" "BedahMalware-${TAG}.apk" \
-              --title "Bedah Malware ${TAG}" \
+            gh release create "$TAG" "MalQuest-${TAG}.apk" \
+              --title "MalQuest ${TAG}" \
               --generate-notes \
               --target "${GITHUB_SHA}"
           fi

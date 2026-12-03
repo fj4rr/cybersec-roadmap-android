@@ -1,15 +1,19 @@
-# Bedah Malware 🔬
+# MalQuest 🔬
+
+> Malware analysis, from zero to analyst.
 
 An Android app for learning **malware analysis from scratch**. It follows the content structure of
 [KodeQuest](https://github.com/fj4rr/KodeQuest) (reading, videos, and quizzes for every lesson) but has
-**no game features**: no XP, levels, streaks, badges, coins, or kingdom. It's a straight course.
+**no game features**: no XP, levels, streaks, badges, coins, or kingdom. It's a straight course with a polished
+dark "SOC night shift" look: an animated hex-rain radar banner, progress ring, shimmering progress bars, and
+bold gradient module cards.
 
 > All material is **educational and defensive**. The app ships no malware samples. Practice only in your own isolated VM.
 
 ## Download
 
 Grab the latest APK from **[Releases](https://github.com/fj4rr/cybersec-roadmap-android/releases/latest)**
-(`BedahMalware-vX.Y.Z.apk`), open it on your phone, and allow "Install unknown apps" when Android asks.
+(`MalQuest-vX.Y.Z.apk`), open it on your phone, and allow "Install unknown apps" when Android asks.
 Requires Android 8.0 (API 26) or newer.
 
 ## What's inside
@@ -40,7 +44,7 @@ Every lesson is open from the start (no locking).
 ## Code layout
 
 ```
-app/src/main/java/id/bedahmalware/app/
+app/src/main/java/id/malquest/app/
 ├── MainActivity.kt
 ├── platform/                 # the only Android-specific code
 │   ├── Platform.kt           # BackHandler + YouTube player (android-youtube-player)
@@ -90,7 +94,7 @@ You need Android Studio (Ladybug or newer) or JDK 17 + Android SDK 35.
 
 Every push/PR runs the **Build APK** workflow and uploads the debug APK as an artifact. To publish a release, push a `v*` tag
 (e.g. `git tag v0.1.0 && git push origin v0.1.0`) or run **Actions → Release APK**; the workflow tests, builds,
-and attaches `BedahMalware-<tag>.apk` to a GitHub Release.
+and attaches `MalQuest-<tag>.apk` to a GitHub Release.
 
 Stack: Kotlin 2.1, AGP 8.7, Jetpack Compose (BOM 2024.12), Material 3, DataStore, kotlinx.serialization, minSdk 26.
 

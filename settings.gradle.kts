@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "BedahMalware"
+rootProject.name = "MalQuest"
 include(":app")
