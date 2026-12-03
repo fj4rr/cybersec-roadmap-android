@@ -1,0 +1,45 @@
+name: Release APK
+
+# Push tag seperti v0.1.0 (atau jalankan manual) untuk membuat GitHub Release berisi APK.
+on:
+  push:
+    tags: [ 'v*' ]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag name (e.g. v0.1.0)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Unit test
+        run: ./gradlew testDebugUnitTest
+      - name: Build APK
+        run: ./gradlew assembleDebug
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk "BedahMalware-${TAG}.apk"
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "BedahMalware-${TAG}.apk" --clobber
+          else
+            gh release create "$TAG" "BedahMalware-${TAG}.apk" \
+              --title "Bedah Malware ${TAG}" \
+              --generate-notes \
+              --target "${GITHUB_SHA}"
+          fi
