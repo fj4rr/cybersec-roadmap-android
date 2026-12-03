@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bedah Malware logo: a magnifying glass over a bug (analysis, not infection). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- bug body -->
+    <path android:fillColor="#FF2DD4BF" android:pathData="M48,36a8,8 0,0 1,16 0v2h-16z" />
+    <path android:fillColor="#FF2DD4BF" android:pathData="M44,40h24v14a12,12 0,0 1,-24 0z" />
+    <path android:fillColor="#FF0F2A2E" android:pathData="M55,40h2v26h-2z" />
+    <!-- legs -->
+    <path android:strokeColor="#FF2DD4BF" android:strokeWidth="2.5" android:strokeLineCap="round"
+        android:pathData="M44,44l-7,-3M44,50h-8M45,56l-7,4M68,44l7,-3M68,50h8M67,56l7,4M51,30l-3,-4M61,30l3,-4" />
+    <!-- magnifier ring -->
+    <path android:strokeColor="#FFF4F4F4" android:strokeWidth="4.5" android:fillColor="#00000000"
+        android:pathData="M56,48m-20,0a20,20 0,1 1,40 0a20,20 0,1 1,-40 0" />
+    <!-- handle -->
+    <path android:strokeColor="#FFF4F4F4" android:strokeWidth="7" android:strokeLineCap="round"
+        android:pathData="M70.5,62.5L82,74" />
+</vector>
