@@ -6,6 +6,12 @@ An Android app for learning **malware analysis from scratch**. It follows the co
 
 > All material is **educational and defensive**. The app ships no malware samples. Practice only in your own isolated VM.
 
+## Download
+
+Grab the latest APK from **[Releases](https://github.com/fj4rr/cybersec-roadmap-android/releases/latest)**
+(`BedahMalware-vX.Y.Z.apk`), open it on your phone, and allow "Install unknown apps" when Android asks.
+Requires Android 8.0 (API 26) or newer.
+
 ## What's inside
 
 | Module | Lessons | Questions | Videos |
@@ -82,8 +88,9 @@ You need Android Studio (Ladybug or newer) or JDK 17 + Android SDK 35.
 ./gradlew assembleDebug       # APK lands in app/build/outputs/apk/debug/
 ```
 
-Every push/PR runs the **Build APK** workflow and uploads the debug APK as an artifact. For a release, push a `v*` tag
-or run **Actions → Release APK**.
+Every push/PR runs the **Build APK** workflow and uploads the debug APK as an artifact. To publish a release, push a `v*` tag
+(e.g. `git tag v0.1.0 && git push origin v0.1.0`) or run **Actions → Release APK**; the workflow tests, builds,
+and attaches `BedahMalware-<tag>.apk` to a GitHub Release.
 
 Stack: Kotlin 2.1, AGP 8.7, Jetpack Compose (BOM 2024.12), Material 3, DataStore, kotlinx.serialization, minSdk 26.
 
