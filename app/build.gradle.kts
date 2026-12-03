@@ -22,7 +22,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Ganti dengan signingConfig rilismu sendiri sebelum publish ke Play Store.
+            // Replace with your own release signingConfig before publishing to the Play Store.
             signingConfig = signingConfigs.getByName("debug")
         }
     }

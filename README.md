@@ -1,94 +1,94 @@
 # Bedah Malware 🔬
 
-Aplikasi Android untuk belajar **analisis malware dari nol**, berbahasa Indonesia. Strukturnya meniru
-[KodeQuest](https://github.com/fj4rr/KodeQuest) (materi bacaan, video, dan latihan soal per pelajaran),
-tetapi **tanpa fitur game**: tidak ada XP, level, streak, badge, koin, atau kerajaan. Fokusnya murni kursus.
+An Android app for learning **malware analysis from scratch**. It follows the content structure of
+[KodeQuest](https://github.com/fj4rr/KodeQuest) (reading, videos, and quizzes for every lesson) but has
+**no game features**: no XP, levels, streaks, badges, coins, or kingdom. It's a straight course.
 
-> Semua materi bersifat **edukatif dan defensif**. Aplikasi tidak berisi sampel malware. Praktik hanya di VM terisolasi milikmu.
+> All material is **educational and defensive**. The app ships no malware samples. Practice only in your own isolated VM.
 
-## Isi kursus
+## What's inside
 
-| Modul | Pelajaran | Soal | Video |
+| Module | Lessons | Questions | Videos |
 |---|---|---|---|
-| 1. Fondasi Analisis Malware | Apa itu malware · Lab yang aman · Alur kerja, hash & IOC | 19 | 5 |
-| 2. Analisis Statis | Format PE · Strings & obfuscation · Packer & entropy · Import, API & capa | 26 | 5 |
-| 3. Analisis Dinamis | Perilaku di host (Sysinternals/Sysmon) · Jaringan & C2 · Sandbox & anti-analisis | 18 | 5 |
-| 4. Reverse Engineering | Assembly x86/x64 untuk analis · Ghidra & x64dbg · Konsep unpacking & injeksi | 18 | 5 |
-| 5. Malware Android | Anatomi APK & izin berbahaya (jadx, apktool, MobSF) | 6 | 1 |
-| 6. Deteksi, Forensik & Pelaporan | Rule YARA · Forensik memori (Volatility 3) · MITRE ATT&CK, Sigma & laporan | 18 | 3 |
-| **Total** | **17 pelajaran** | **105** | **24** |
+| 1. Malware Analysis Foundations | What is malware · Building a safe lab · Workflow, hashes & IOCs | 19 | 5 |
+| 2. Static Analysis | The PE format · Strings & obfuscation · Packers & entropy · Imports, APIs & capa | 26 | 5 |
+| 3. Dynamic Analysis | Host behavior (Sysinternals/Sysmon) · Network & C2 · Sandboxes & anti-analysis | 18 | 5 |
+| 4. Reverse Engineering | x86/x64 assembly for analysts · Ghidra & x64dbg · Unpacking & injection concepts | 18 | 5 |
+| 5. Android Malware | APK anatomy & dangerous permissions (jadx, apktool, MobSF) | 6 | 1 |
+| 6. Detection, Forensics & Reporting | YARA rules · Memory forensics (Volatility 3) · MITRE ATT&CK, Sigma & reporting | 18 | 3 |
+| **Total** | **17 lessons** | **105** | **24** |
 
-Setiap pelajaran punya tiga tab:
+Every lesson has three tabs:
 
-- **📖 Materi**: bacaan dengan tabel, contoh kode/perintah, callout tips & keamanan lab, plus daftar sumber & lisensi.
-- **🎬 Video**: video YouTube pilihan (diputar di dalam aplikasi, fullscreen, atau dibuka di aplikasi YouTube).
-- **🔎 Praktik**: latihan lab yang aman (tanpa sampel berbahaya) dan cara materi dipakai untuk deteksi & respons.
+- **📖 Read**: reading with tables, code/command examples, tip and lab-safety callouts, plus its sources & licenses.
+- **🎬 Video**: hand-picked YouTube videos (play in-app, fullscreen, or open in the YouTube app).
+- **🔎 Practice**: safe lab exercises (no dangerous samples) and how the material is used for detection & response.
 
-Tipe soal: pilihan ganda, benar/salah, jawaban singkat (decode XOR/Base64, nilai hex, nama API), lengkapi perintah/rule,
-dan susun urutan langkah. Setelah latihan, ada ringkasan skor dan **tinjauan jawaban yang salah** beserta penjelasannya.
+Question types: multiple choice, true/false, short answer (decode XOR/Base64, hex values, API names), fill in a
+command/rule, and put steps in order. After each quiz you get a score and a **review of missed questions** with explanations.
 
-Fitur lain: progres per modul, "lanjutkan belajar", tandai selesai manual, simpan (bookmark) pelajaran, daftar latihan
-yang perlu diulang, **glosarium** 47 istilah yang bisa dicari, dan layar etika/keamanan lab saat pertama dibuka.
-Semua pelajaran terbuka sejak awal (tidak ada sistem kunci).
+Other features: progress per module, "continue learning", manual mark-complete, lesson bookmarks, a list of quizzes
+worth retrying, a searchable **glossary** of 47 terms, and a lab ethics/safety screen on first launch.
+Every lesson is open from the start (no locking).
 
-## Struktur kode
+## Code layout
 
 ```
 app/src/main/java/id/bedahmalware/app/
 ├── MainActivity.kt
-├── platform/                 # satu-satunya kode khusus Android
-│   ├── Platform.kt           # BackHandler + pemutar YouTube (android-youtube-player)
+├── platform/                 # the only Android-specific code
+│   ├── Platform.kt           # BackHandler + YouTube player (android-youtube-player)
 │   └── DataStoreProgressStore.kt
 ├── data/
 │   ├── Model.kt              # Module, Lesson, Block, Challenge, AnalystNote, Video, SourceRef
-│   ├── Progress.kt           # progres (JSON) + ProgressRules (logika murni)
-│   ├── Quiz.kt               # pemeriksaan jawaban (logika murni)
-│   └── content/              # materi ditulis dengan Kotlin DSL (dicek compiler)
+│   ├── Progress.kt           # progress (JSON) + ProgressRules (pure logic)
+│   ├── Quiz.kt               # answer checking (pure logic)
+│   └── content/              # lessons written in a Kotlin DSL (compiler-checked)
 │       ├── Dsl.kt  Sources.kt  Course.kt  Glossary.kt
-│       └── M1Fondasi.kt … M6Deteksi.kt
+│       └── M1Foundations.kt … M6Detection.kt
 └── ui/
     ├── App.kt  AppController.kt
     ├── theme/  components/
     └── screens/              # Home, Module, Lesson, Quiz, Glossary, Saved, About, Ethics
 ```
 
-Logika dan konten tidak bergantung ke Android, jadi bisa dites di JVM biasa.
+Logic and content don't depend on Android, so they're testable on a plain JVM.
 
-### Menambah pelajaran
+### Adding a lesson
 
 ```kotlin
-lesson("st-baru", "Judul", "Ringkasan", minutes = 12) {
-    h("Subjudul"); p("Paragraf dengan **tebal** dan `kode`.")
-    table(listOf("Kolom", "Arti"), listOf("a", "b"))
-    code("bash", "sha256sum sampel.exe_")
-    safety("Pengingat keamanan lab")
-    video("YOUTUBE_ID_11", "Judul video", "Kanal")
-    mcq("Pertanyaan?", listOf("A", "B"), correct = 1, why = "Penjelasan")
-    answer("Decode ini:", "aGk=", "hi", why = "...")
-    analyst { lab("Latihan aman ..."); detect("Ide deteksi ...") }
+lesson("st-new", "Title", "Summary", minutes = 12) {
+    h("Subheading"); p("Paragraph with **bold** and `code`.")
+    table(listOf("Column", "Meaning"), listOf("a", "b"))
+    code("bash", "sha256sum sample.exe_")
+    safety("Lab safety reminder")
+    video("YOUTUBE_ID_11", "Video title", "Channel")
+    mcq("Question?", listOf("A", "B"), correct = 1, why = "Explanation")
+    answer("Decode this:", "aGk=", "hi", why = "...")
+    analyst { lab("Safe exercise ..."); detect("Detection idea ...") }
     source(Sources.WIKI_MALWARE)
 }
 ```
 
-`ContentTest` gagal jika pelajaran kurang materi, kurang dari 5 soal, tidak punya soal teori dan praktik,
-tidak punya praktik analis, sumbernya belum terdaftar, ID video tidak valid/dobel, atau tautan glosarium rusak.
+`ContentTest` fails if a lesson is light on reading, has fewer than 5 questions, lacks a theory or practice question,
+has no analyst practice, cites an unregistered source, has an invalid/duplicate video ID, or a glossary link is broken.
 
-## Build
+## Building
 
-Butuh Android Studio (Ladybug atau lebih baru) atau JDK 17 + Android SDK 35.
+You need Android Studio (Ladybug or newer) or JDK 17 + Android SDK 35.
 
 ```bash
-./gradlew testDebugUnitTest   # tes konten, kuis, dan progres
-./gradlew assembleDebug       # APK di app/build/outputs/apk/debug/
+./gradlew testDebugUnitTest   # content, quiz, and progress tests
+./gradlew assembleDebug       # APK lands in app/build/outputs/apk/debug/
 ```
 
-Setiap push/PR menjalankan workflow **Build APK** dan mengunggah APK debug sebagai artifact. Untuk rilis, push tag `v*`
-atau jalankan **Actions → Release APK**.
+Every push/PR runs the **Build APK** workflow and uploads the debug APK as an artifact. For a release, push a `v*` tag
+or run **Actions → Release APK**.
 
 Stack: Kotlin 2.1, AGP 8.7, Jetpack Compose (BOM 2024.12), Material 3, DataStore, kotlinx.serialization, minSdk 26.
 
-## Lisensi
+## Licenses
 
-- Kode: MIT (`LICENSE`)
-- Teks materi: CC BY-SA 4.0, ditulis ulang dari sumber terbuka (`CONTENT_LICENSE.md`)
-- Video: disematkan dari YouTube, hak cipta milik kreatornya
+- Code: MIT (`LICENSE`)
+- Lesson text: CC BY-SA 4.0, written from open sources (`CONTENT_LICENSE.md`)
+- Videos: embedded from YouTube, copyright belongs to their creators

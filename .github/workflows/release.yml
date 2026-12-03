@@ -1,6 +1,6 @@
 name: Release APK
 
-# Push tag seperti v0.1.0 (atau jalankan manual) untuk membuat GitHub Release berisi APK.
+# Push a tag like v0.1.0 (or run manually) to publish a GitHub Release with the APK.
 on:
   push:
     tags: [ 'v*' ]
