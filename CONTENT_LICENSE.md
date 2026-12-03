@@ -1,6 +1,6 @@
 # Content license
 
-The lesson text in `app/src/main/java/id/bedahmalware/app/data/content/` is written in our own words based on the
+The lesson text in `app/src/main/java/id/malquest/app/data/content/` is written in our own words based on the
 open sources below, and is released under
 **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**
 (https://creativecommons.org/licenses/by-sa/4.0/) because some sources are CC BY-SA.
